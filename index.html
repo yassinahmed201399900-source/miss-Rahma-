@@ -1,0 +1,1433 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منصة م/ رحمة البنا | أستاذة الدراسات الاجتماعية</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Cairo & Tajawal -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif'],
+                        tajawal: ['Tajawal', 'sans-serif'],
+                    },
+                    colors: {
+                        royal: {
+                            800: '#131C33',
+                            900: '#0B132B',
+                            950: '#060B19',
+                        },
+                        gold: {
+                            400: '#FBBF24',
+                            500: '#D4AF37',
+                            600: '#B45309',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #060B19;
+            color: #F8FAFC;
+            overflow-x: hidden;
+        }
+
+        /* Dark Royal Topographic & Heritage Map Pattern */
+        .bg-heritage-pattern {
+            background-color: #060B19;
+            background-image: 
+                radial-gradient(rgba(212, 175, 55, 0.12) 1.2px, transparent 1.2px),
+                radial-gradient(rgba(30, 41, 59, 0.45) 1.2px, #060B19 1.2px);
+            background-size: 44px 44px;
+            background-position: 0 0, 22px 22px;
+        }
+
+        /* Royal Navy Hero Background */
+        .hero-royal {
+            background: radial-gradient(circle at top right, #131C33 0%, #0B132B 50%, #060B19 100%);
+            position: relative;
+        }
+
+        .hero-coordinates {
+            background-size: 60px 60px;
+            background-image: 
+                linear-gradient(to right, rgba(212, 175, 55, 0.05) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(212, 175, 55, 0.05) 1px, transparent 1px);
+        }
+
+        /* Glassmorphism Navigation & Cards */
+        .glass-header {
+            background: rgba(6, 11, 25, 0.92);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.25);
+        }
+
+        .glass-dark {
+            background: rgba(11, 19, 43, 0.78);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(212, 175, 55, 0.22);
+        }
+
+        /* Dark Luxury Form Controls */
+        .dark-input {
+            background-color: rgba(6, 11, 25, 0.9);
+            border: 1px solid rgba(212, 175, 55, 0.28);
+            color: #F8FAFC;
+            transition: all 0.2s ease;
+        }
+        .dark-input:focus {
+            border-color: #D4AF37;
+            box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.18);
+            outline: none;
+        }
+        .dark-input::placeholder {
+            color: #64748B;
+        }
+        .dark-input option {
+            background-color: #0B132B;
+            color: #F8FAFC;
+        }
+
+        /* Antique Gold Shimmer */
+        .text-gold-shimmer {
+            background: linear-gradient(to left, #FBBF24, #D4AF37, #FEF08A, #D4AF37);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-size: 200% auto;
+            animation: goldShine 4s linear infinite;
+        }
+
+        @keyframes goldShine {
+            to { background-position: 200% center; }
+        }
+
+        @keyframes slowCompass {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .spin-compass {
+            animation: slowCompass 60s linear infinite;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #060B19; }
+        ::-webkit-scrollbar-thumb { background: #D4AF37; border-radius: 9999px; }
+    </style>
+</head>
+<body class="bg-heritage-pattern antialiased selection:bg-gold-500 selection:text-royal-950">
+
+    <!-- Toast Notifications -->
+    <div id="toastContainer" class="fixed bottom-5 left-5 z-50 flex flex-col gap-3 max-w-sm w-full pointer-events-none"></div>
+
+    <!-- ==================== 1. HEADER ==================== -->
+    <header class="glass-header fixed top-0 w-full z-40 text-white transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Brand Identity -->
+                <a href="#hero" class="flex items-center gap-3.5 group">
+                    <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-gold-400 via-gold-500 to-amber-600 p-0.5 shadow-lg shadow-gold-500/20 group-hover:scale-105 transition-transform">
+                        <div class="w-full h-full bg-royal-900 rounded-[14px] flex items-center justify-center text-gold-400">
+                            <i class="fa-solid fa-compass text-2xl"></i>
+                        </div>
+                    </div>
+                    <div>
+                        <span class="block text-lg sm:text-xl font-black tracking-wide text-white">م/ رحمة البنا</span>
+                        <span class="block text-xs text-gold-400 font-bold">أستاذة الدراسات الاجتماعية</span>
+                    </div>
+                    <button onclick="openAdminModal()" class="flex items-center gap-2 bg-royal-900 hover:bg-gold-500 text-gold-400 hover:text-royal-950 border border-gold-500/40 font-extrabold text-xs sm:text-sm px-4 py-2.5 rounded-xl transition-all shadow-lg shadow-gold-500/10">
+                        <i class="fa-solid fa-shield-halved"></i>
+                        <span>لوحة المشرف</span>
+                    </button>
+
+                    <button onclick="toggleMobileNav()" class="lg:hidden p-2.5 rounded-xl bg-royal-900 border border-gold-500/30 text-gold-400 hover:bg-royal-800">
+                        <i class="fa-solid fa-bars text-lg"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobileNav" class="hidden lg:hidden bg-royal-950 border-t border-gold-500/20 px-4 pt-3 pb-5 space-y-2">
+            <a href="#hero" onclick="toggleMobileNav()" class="block px-4 py-2.5 rounded-xl text-sm font-bold text-slate-200 hover:bg-royal-900 hover:text-gold-400">السيرة الذاتية</a>
+            <a href="#videos" onclick="toggleMobileNav()" class="block px-4 py-2.5 rounded-xl text-sm font-bold text-slate-200 hover:bg-royal-900 hover:text-gold-400">مكتبة الفيديوهات التعليمية</a>
+            <a href="#notes" onclick="toggleMobileNav()" class="block px-4 py-2.5 rounded-xl text-sm font-bold text-slate-200 hover:bg-royal-900 hover:text-gold-400">المذكرات وملفات PDF</a>
+            <a href="#booking" onclick="toggleMobileNav()" class="block px-4 py-2.5 rounded-xl text-sm font-bold text-slate-200 hover:bg-royal-900 hover:text-gold-400">حجز الدروس والمجموعات</a>
+            <a href="#inquiries" onclick="toggleMobileNav()" class="block px-4 py-2.5 rounded-xl text-sm font-bold text-slate-200 hover:bg-royal-900 hover:text-gold-400">اسأل ميس رحمة</a>
+        </div>
+    </header>
+
+    <!-- ==================== 2. HERO & BIO SECTION ==================== -->
+    <section id="hero" class="hero-royal pt-28 pb-20 lg:pt-36 lg:pb-28 text-white overflow-hidden border-b border-gold-500/15">
+        <div class="hero-coordinates absolute inset-0 pointer-events-none"></div>
+        
+        <!-- Decorative Compass -->
+        <div class="absolute -left-24 top-24 text-gold-500/10 pointer-events-none hidden md:block">
+            <i class="fa-regular fa-compass text-[380px] spin-compass"></i>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Bio Text & Stats -->
+                <div class="lg:col-span-7 space-y-6 text-center lg:text-right">
+                    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full glass-dark text-gold-400 text-xs sm:text-sm font-bold shadow-md">
+                        <i class="fa-solid fa-landmark"></i>
+                        <span id="bioBadgeText">المنصة الرسمية لتدريس التاريخ والجغرافيا</span>
+                    </div>
+
+                    <h1 class="text-3xl sm:text-5xl lg:text-6xl font-black leading-tight">
+                        <span id="bioTitlePrefix">رحلتك نحو القمة في</span>
+                        <span class="block mt-2 text-gold-shimmer">الدراسات الاجتماعية</span>
+                    </h1>
+
+                    <p id="bioDescription" class="text-slate-300 text-base sm:text-lg leading-relaxed max-w-2xl mx-auto lg:mx-0">
+                        مع الأستاذة <strong class="text-gold-400">م/ رحمة البنا</strong>، نُحوّل مادة الدراسات الاجتماعية من مجرد نصوص للحفظ إلى متعة بصرية وقصص تاريخية مشوقة وخرائط تفاعلية تضمن لك الدرجة النهائية بكل ثقة.
+                    </p>
+
+                    <!-- Qualifications / Highlights Pills -->
+                    <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3 text-xs font-bold">
+                        <span class="bg-royal-900/90 border border-gold-500/30 px-3.5 py-2 rounded-xl flex items-center gap-2 text-slate-200">
+                            <i class="fa-solid fa-graduation-cap text-gold-400"></i>
+                            <span id="bioQualText">ليسانس الآداب والتربية - قسم التاريخ والجغرافيا</span>
+                        </span>
+                        <span class="bg-royal-900/90 border border-gold-500/30 px-3.5 py-2 rounded-xl flex items-center gap-2 text-slate-200">
+                            <i class="fa-solid fa-map-location-dot text-gold-400"></i>
+                            <span>خبير تبسيط الخرائط الذهنية</span>
+                        </span>
+                    </div>
+
+                    <!-- CTA Buttons -->
+                    <div class="flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-2">
+                        <a href="#videos" class="w-full sm:w-auto flex items-center justify-center gap-2.5 bg-gradient-to-r from-gold-500 to-gold-400 hover:from-gold-400 hover:to-gold-500 text-royal-950 font-black px-8 py-4 rounded-2xl shadow-xl shadow-gold-500/25 transition-all hover:-translate-y-1">
+                            <i class="fa-solid fa-circle-play text-lg"></i>
+                            <span>شاهد دروس الشرح</span>
+                        </a>
+                        <a href="#booking" class="w-full sm:w-auto flex items-center justify-center gap-2.5 glass-dark hover:bg-royal-800 text-white font-extrabold px-8 py-4 rounded-2xl transition-all hover:-translate-y-1">
+                            <i class="fa-solid fa-calendar-check text-gold-400"></i>
+                            <span>احجز مكانك في المجموعات</span>
+                        </a>
+                    </div>
+
+                    <!-- Dynamic Achievements Counters -->
+                    <div class="grid grid-cols-3 gap-4 pt-6 border-t border-gold-500/15 max-w-xl mx-auto lg:mx-0">
+                        <div>
+                            <div id="bioStatExp" class="text-2xl sm:text-3xl font-black text-gold-400">+10 سنوات</div>
+                            <div class="text-xs sm:text-sm text-slate-400 font-bold">خبرة في التدريس</div>
+                        </div>
+                        <div>
+                            <div id="bioStatStudents" class="text-2xl sm:text-3xl font-black text-gold-400">+3,500</div>
+                            <div class="text-xs sm:text-sm text-slate-400 font-bold">طالب متفوق</div>
+                        </div>
+                        <div>
+                            <div id="bioStatSuccess" class="text-2xl sm:text-3xl font-black text-gold-400">100%</div>
+                            <div class="text-xs sm:text-sm text-slate-400 font-bold">نسبة النجاح والتفوق</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Teacher Portrait Card -->
+                <div class="lg:col-span-5">
+                    <div class="relative max-w-md mx-auto">
+                        <div class="absolute -inset-2 bg-gradient-to-tr from-gold-500/30 via-amber-500/10 to-gold-400/30 rounded-3xl blur-xl"></div>
+                        <div class="relative glass-dark rounded-3xl p-6 sm:p-7 border border-gold-500/40 shadow-2xl text-center">
+                            <!-- Portrait Frame -->
+                            <div class="w-48 h-48 sm:w-56 sm:h-56 mx-auto rounded-3xl p-1.5 bg-gradient-to-b from-gold-400 to-gold-600 shadow-2xl mb-5 overflow-hidden">
+                                <img id="teacherPortraitImg" 
+                                     src="https://placehold.co/400x400/060B19/D4AF37?text=%D9%85%2F+%D8%B1%D8%AD%D9%85%D8%A9+%D8%A7%D9%84%D8%A8%D9%86%D8%A7" 
+                                     onerror="this.src='https://placehold.co/400x400/060B19/D4AF37?text=Rahma+Elbanna'"
+                                     alt="الأستاذة رحمة البنا" 
+                                     class="w-full h-full object-cover rounded-[20px] bg-royal-950">
+                            </div>
+
+                            <span class="inline-block bg-gold-500/20 text-gold-400 text-xs font-extrabold px-3.5 py-1 rounded-full mb-2">
+                                أستاذة الدراسات الاجتماعية
+                            </span>
+                            <h2 id="bioTeacherName" class="text-2xl font-black text-white">م/ رحمة البنا</h2>
+                            <p id="bioQuote" class="text-slate-300 text-xs sm:text-sm mt-2 leading-relaxed italic">
+                                "التاريخ ذاكرة الأمم، والجغرافيا مفتاح فهم العالم.. هدفنا أن نُحبب أبناءنا في المادة ليبدعوا ويتفوقوا."
+                            </p>
+
+                            <!-- Sub-badges -->
+                            <div class="grid grid-cols-2 gap-3 mt-6 text-right">
+                                <div class="bg-royal-950/90 p-3 rounded-2xl border border-gold-500/20 flex items-center gap-2.5">
+                                    <div class="w-9 h-9 rounded-xl bg-amber-500/20 text-gold-400 flex items-center justify-center shrink-0">
+                                        <i class="fa-solid fa-monument"></i>
+                                    </div>
+                                    <div>
+                                        <div class="text-xs font-extrabold text-white">التاريخ</div>
+                                        <div class="text-[11px] text-slate-400">سرد قصصي شيّق</div>
+                                    </div>
+                                </div>
+                                <div class="bg-royal-950/90 p-3 rounded-2xl border border-gold-500/20 flex items-center gap-2.5">
+                                    <div class="w-9 h-9 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0">
+                                        <i class="fa-solid fa-earth-africa"></i>
+                                    </div>
+                                    <div>
+                                        <div class="text-xs font-extrabold text-white">الجغرافيا</div>
+                                        <div class="text-[11px] text-slate-400">خرائط وأطلس تفاعلي</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 3. EDUCATIONAL VIDEOS LIBRARY ==================== -->
+    <section id="videos" class="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+            <div>
+                <span class="text-gold-400 font-extrabold text-sm flex items-center gap-2">
+                    <i class="fa-solid fa-film"></i>
+                    <span>الشروحات المرئية والمراجعات</span>
+                </span>
+                <h2 class="text-2xl sm:text-4xl font-black text-white mt-1">مكتبة الفيديوهات التعليمية</h2>
+            </div>
+
+            <!-- Grade & Subject Filters -->
+            <div class="flex flex-wrap items-center gap-3">
+                <!-- Grade Tabs -->
+                <div class="flex flex-wrap bg-royal-900 p-1.5 rounded-2xl border border-gold-500/25 shadow-lg">
+                    <button onclick="filterVideos('all', null)" id="vGrade-all" class="v-grade-btn px-3.5 py-2 rounded-xl text-xs font-extrabold bg-gold-500 text-royal-950 transition-all">كل الصفوف</button>
+                    <button onclick="filterVideos('prep1', null)" id="vGrade-prep1" class="v-grade-btn px-3.5 py-2 rounded-xl text-xs font-bold text-slate-300 hover:bg-royal-800 transition-all">أولى إعدادي</button>
+                    <button onclick="filterVideos('prep2', null)" id="vGrade-prep2" class="v-grade-btn px-3.5 py-2 rounded-xl text-xs font-bold text-slate-300 hover:bg-royal-800 transition-all">ثانية إعدادي</button>
+                    <button onclick="filterVideos('prep3', null)" id="vGrade-prep3" class="v-grade-btn px-3.5 py-2 rounded-xl text-xs font-bold text-slate-300 hover:bg-royal-800 transition-all">ثالثة إعدادي</button>
+                </div>
+
+                <!-- Branch Tabs -->
+                <div class="flex flex-wrap bg-royal-900 p-1.5 rounded-2xl border border-gold-500/25 shadow-lg">
+                    <button onclick="filterVideos(null, 'all')" id="vBranch-all" class="v-branch-btn px-3.5 py-2 rounded-xl text-xs font-extrabold bg-gold-500 text-royal-950 transition-all">الكل</button>
+                    <button onclick="filterVideos(null, 'geography')" id="vBranch-geography" class="v-branch-btn px-3.5 py-2 rounded-xl text-xs font-bold text-slate-300 hover:bg-royal-800 transition-all">جغرافيا</button>
+                    <button onclick="filterVideos(null, 'history')" id="vBranch-history" class="v-branch-btn px-3.5 py-2 rounded-xl text-xs font-bold text-slate-300 hover:bg-royal-800 transition-all">تاريخ</button>
+                    <button onclick="filterVideos(null, 'revision')" id="vBranch-revision" class="v-branch-btn px-3.5 py-2 rounded-xl text-xs font-bold text-slate-300 hover:bg-royal-800 transition-all">مراجعات</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Videos Grid -->
+        <div id="videosGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+            <!-- Populated via JS -->
+        </div>
+    </section>
+
+    <!-- ==================== 4. NOTES, ATLAS & PDF LIBRARY ==================== -->
+    <section id="notes" class="py-16 sm:py-24 bg-royal-900/60 border-y border-gold-500/15 text-white relative overflow-hidden">
+        <div class="hero-coordinates absolute inset-0 pointer-events-none"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
+                <div>
+                    <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-gold-500/20 text-gold-400 text-xs font-bold mb-3">
+                        <i class="fa-solid fa-file-pdf"></i>
+                        <span>ملازم الشرح وأطلس الخرائط</span>
+                    </span>
+                    <h2 class="text-2xl sm:text-4xl font-black">مكتبة المذكرات وملفات PDF</h2>
+                </div>
+
+                <!-- Grade & Category Filters -->
+                <div class="flex flex-wrap items-center gap-3">
+                    <!-- Grade Filter -->
+                    <div class="flex flex-wrap gap-1.5 bg-royal-950/90 p-1.5 rounded-2xl border border-gold-500/25">
+                        <button onclick="filterNotes('all', null)" id="nGrade-all" class="n-grade-btn px-3 py-2 rounded-xl text-xs font-extrabold bg-gold-500 text-royal-950 transition-all">كل الصفوف</button>
+                        <button onclick="filterNotes('prep1', null)" id="nGrade-prep1" class="n-grade-btn px-3 py-2 rounded-xl text-xs font-bold text-slate-300 hover:bg-royal-800 transition-all">أولى إعدادي</button>
+                        <button onclick="filterNotes('prep2', null)" id="nGrade-prep2" class="n-grade-btn px-3 py-2 rounded-xl text-xs font-bold text-slate-300 hover:bg-royal-800 transition-all">ثانية إعدادي</button>
+                        <button onclick="filterNotes('prep3', null)" id="nGrade-prep3" class="n-grade-btn px-3 py-2 rounded-xl text-xs font-bold text-slate-300 hover:bg-royal-800 transition-all">ثالثة إعدادي</button>
+                    </div>
+
+                    <!-- Category Filter -->
+                    <div class="flex flex-wrap gap-1.5 bg-royal-950/90 p-1.5 rounded-2xl border border-gold-500/25">
+                        <button onclick="filterNotes(null, 'all')" id="nCat-all" class="n-cat-btn px-3.5 py-2 rounded-xl text-xs font-extrabold bg-gold-500 text-royal-950 transition-all">الكل</button>
+                        <button onclick="filterNotes(null, 'geography')" id="nCat-geography" class="n-cat-btn px-3.5 py-2 rounded-xl text-xs font-bold text-slate-300 hover:bg-royal-800 transition-all">جغرافيا</button>
+                        <button onclick="filterNotes(null, 'history')" id="nCat-history" class="n-cat-btn px-3.5 py-2 rounded-xl text-xs font-bold text-slate-300 hover:bg-royal-800 transition-all">تاريخ</button>
+                        <button onclick="filterNotes(null, 'atlas')" id="nCat-atlas" class="n-cat-btn px-3.5 py-2 rounded-xl text-xs font-bold text-slate-300 hover:bg-royal-800 transition-all">أطلس الخرائط</button>
+                        <button onclick="filterNotes(null, 'revision')" id="nCat-revision" class="n-cat-btn px-3.5 py-2 rounded-xl text-xs font-bold text-slate-300 hover:bg-royal-800 transition-all">مراجعات</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Notes Grid -->
+            <div id="notesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Populated via JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 5. BOOKING & STUDENT INQUIRIES SECTION ==================== -->
+    <section class="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            
+            <!-- Column 1: Lesson & Group Booking System -->
+            <div id="booking" class="lg:col-span-6 glass-dark rounded-3xl shadow-2xl border border-gold-500/30 overflow-hidden">
+                <div class="bg-gradient-to-l from-royal-950 to-royal-900 p-6 sm:p-8 text-white border-b-2 border-gold-500/40">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <span class="text-gold-400 text-xs font-extrabold">التسجيل للعام الدراسي الجديد</span>
+                            <h3 class="text-xl sm:text-2xl font-black mt-1">حجز الدروس والمجموعات</h3>
+                        </div>
+                        <div class="w-12 h-12 rounded-2xl bg-gold-500/20 border border-gold-500/30 text-gold-400 flex items-center justify-center text-2xl">
+                            <i class="fa-solid fa-calendar-plus"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="p-6 sm:p-8">
+                    <!-- Closed Booking State (Controlled from Admin Panel) -->
+                    <div id="bookingClosedAlert" class="hidden text-center py-10 px-4 space-y-4 bg-rose-950/60 rounded-2xl border border-rose-500/40">
+                        <div class="w-16 h-16 mx-auto rounded-full bg-rose-500/20 border border-rose-500/40 text-rose-400 flex items-center justify-center text-3xl">
+                            <i class="fa-solid fa-lock"></i>
+                        </div>
+                        <h4 class="text-xl font-black text-rose-200">عذراً، الحجز مغلق حالياً لاكتمال العدد!</h4>
+                        <p class="text-sm text-rose-300/90 max-w-md mx-auto leading-relaxed">
+                            تم اكتمال الأعداد في المجموعات الحالية للأستاذة م/ رحمة البنا. يمكنك ترك استفسارك في نموذج التواصل المجاور وسيتم إخطارك فور فتح مجموعات جديدة.
+                        </p>
+                    </div>
+
+                    <!-- Active Booking Form -->
+                    <form id="bookingForm" onsubmit="submitBooking(event)" class="space-y-4">
+                        <div>
+                            <label class="block text-xs font-extrabold text-gold-400 mb-1.5">اسم الطالب بالكامل *</label>
+                            <input type="text" id="bookStudentName" required placeholder="اكتب اسم الطالب الثلاثي" class="dark-input w-full px-4 py-3 rounded-xl text-sm font-bold">
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-extrabold text-gold-400 mb-1.5">الصف الدراسي *</label>
+                                <select id="bookStudentGrade" required class="dark-input w-full px-4 py-3 rounded-xl text-sm font-bold">
+                                    <option value="الصف الأول الإعدادي">الصف الأول الإعدادي</option>
+                                    <option value="الصف الثاني الإعدادي">الصف الثاني الإعدادي</option>
+                                    <option value="الصف الثالث الإعدادي">الصف الثالث الإعدادي</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-extrabold text-gold-400 mb-1.5">رقم الهاتف / الواتساب *</label>
+                                <input type="tel" id="bookStudentPhone" required placeholder="01xxxxxxxxx" class="dark-input w-full px-4 py-3 rounded-xl text-sm font-bold text-left" dir="ltr">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-extrabold text-gold-400 mb-1.5">الموعد / نظام الحضور المفضل</label>
+                            <select id="bookSchedulePref" class="dark-input w-full px-4 py-3 rounded-xl text-sm font-bold">
+                                <option value="مجموعة السنتر - فترة صباحية">مجموعة السنتر - فترة صباحية</option>
+                                <option value="مجموعة السنتر - فترة مسائية">مجموعة السنتر - فترة مسائية</option>
+                                <option value="مجموعة أونلاين تفاعلية (Zoom)">مجموعة أونلاين تفاعلية (Zoom)</option>
+                            </select>
+                        </div>
+
+                        <button type="submit" class="w-full bg-gradient-to-r from-gold-500 to-gold-400 hover:from-gold-400 hover:to-gold-500 text-royal-950 font-black py-4 rounded-2xl shadow-lg shadow-gold-500/20 transition-all flex items-center justify-center gap-2 text-sm sm:text-base">
+                            <i class="fa-solid fa-paper-plane"></i>
+                            <span>تأكيد طلب الحجز الآن</span>
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Column 2: Student Inquiries & Questions (اسأل ميس رحمة) -->
+            <div id="inquiries" class="lg:col-span-6 glass-dark rounded-3xl shadow-2xl border border-gold-500/30 overflow-hidden">
+                <div class="bg-gradient-to-l from-royal-950 to-royal-900 p-6 sm:p-8 text-white border-b-2 border-gold-500/40">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <span class="text-gold-400 text-xs font-extrabold">تواصل مباشر مع م/ رحمة البنا</span>
+                            <h3 class="text-xl sm:text-2xl font-black mt-1">اسأل ميس رحمة</h3>
+                        </div>
+                        <div class="w-12 h-12 rounded-2xl bg-gold-500/20 border border-gold-500/30 text-gold-400 flex items-center justify-center text-2xl">
+                            <i class="fa-solid fa-comments"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="p-6 sm:p-8">
+                    <form id="inquiryForm" onsubmit="submitInquiry(event)" class="space-y-4">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-extrabold text-gold-400 mb-1.5">اسم الطالب *</label>
+                                <input type="text" id="inqStudentName" required placeholder="اكتب اسمك" class="dark-input w-full px-4 py-3 rounded-xl text-sm font-bold">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-extrabold text-gold-400 mb-1.5">الصف الدراسي</label>
+                                <select id="inqStudentGrade" class="dark-input w-full px-4 py-3 rounded-xl text-sm font-bold">
+                                    <option value="الأول الإعدادي">الأول الإعدادي</option>
+                                    <option value="الثاني الإعدادي">الثاني الإعدادي</option>
+                                    <option value="الثالث الإعدادي">الثالث الإعدادي</option>
+                                    <option value="ولي أمر / استفسار عام">ولي أمر / استفسار عام</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-extrabold text-gold-400 mb-1.5">سؤالك في المنهج أو استفسارك *</label>
+                            <textarea id="inqMessageText" required rows="4" placeholder="اكتب سؤالك في التاريخ أو الجغرافيا أو استفسارك وسنقوم بالرد عليك في أقرب وقت..." class="dark-input w-full px-4 py-3 rounded-xl text-sm font-semibold"></textarea>
+                        </div>
+
+                        <button type="submit" class="w-full bg-gradient-to-r from-gold-500 to-gold-400 hover:from-gold-400 hover:to-gold-500 text-royal-950 font-black py-4 rounded-2xl shadow-lg shadow-gold-500/20 transition-all flex items-center justify-center gap-2 text-sm sm:text-base">
+                            <i class="fa-solid fa-envelope-open-text"></i>
+                            <span>إرسال السؤال للأستاذة</span>
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ==================== 6. FOOTER (WITH CODEX & EGYPTIAN PRIDE) ==================== -->
+    <footer class="bg-royal-950 text-slate-300 pt-14 pb-8 border-t border-gold-500/30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10 pb-10 border-b border-gold-500/15">
+                <!-- Brand -->
+                <div class="space-y-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-gold-400 to-gold-600 text-royal-950 flex items-center justify-center text-xl shadow-lg">
+                            <i class="fa-solid fa-compass"></i>
+                        </div>
+                        <div>
+                            <span class="block text-xl font-black text-white">م/ رحمة البنا</span>
+                            <span class="block text-xs text-gold-400 font-bold">أستاذة الدراسات الاجتماعية</span>
+                        </div>
+                    </div>
+                    <p class="text-sm text-slate-400 leading-relaxed">
+                        منصة تعليمية متكاملة تجمع بين أصالة التاريخ وروعة الجغرافيا، مع أحدث وسائل الشرح والخرائط الذهنية للمرحلة الإعدادية.
+                    </p>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="text-gold-400 font-extrabold mb-4">أقسام المنصة</h4>
+                    <ul class="space-y-2.5 text-sm">
+                        <li><a href="#hero" class="hover:text-gold-400 transition-colors">السيرة الذاتية والمؤهلات</a></li>
+                        <li><a href="#videos" class="hover:text-gold-400 transition-colors">مكتبة الفيديوهات التعليمية</a></li>
+                        <li><a href="#notes" class="hover:text-gold-400 transition-colors">المذكرات وأطلس الخرائط (PDF)</a></li>
+                        <li><a href="#booking" class="hover:text-gold-400 transition-colors">حجز المجموعات والدروس</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact & Admin -->
+                <div>
+                    <h4 class="text-gold-400 font-extrabold mb-4">إدارة المنصة والدعم</h4>
+                    <p class="text-sm text-slate-400 mb-4">للدخول إلى لوحة تحكم المحتوى والحجوزات الخاصة بالأستاذة رحمة البنا:</p>
+                    <button onclick="openAdminModal()" class="inline-flex items-center gap-2 bg-royal-900 hover:bg-gold-500 text-gold-400 hover:text-royal-950 border border-gold-500/40 font-extrabold text-xs px-5 py-3 rounded-xl transition-all">
+                        <i class="fa-solid fa-lock"></i>
+                        <span>دخول لوحة المشرف</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- CODEX Signature & Copyright -->
+            <div class="pt-8 flex flex-col md:flex-row items-center justify-between gap-6">
+                <div class="text-xs sm:text-sm text-slate-400 text-center md:text-right">
+                    جميع الحقوق محفوظة © 2026 <strong class="text-white">منصة م/ رحمة البنا للدراسات الاجتماعية</strong>.
+                </div>
+
+                <!-- Luxury CODEX Developer Badge -->
+                <div class="flex flex-col sm:flex-row items-center gap-3 bg-royal-900 border border-gold-500/35 px-5 py-3 rounded-2xl shadow-lg">
+                    <div class="flex items-center gap-2">
+                        <span class="w-8 h-8 rounded-lg bg-gradient-to-tr from-gold-500 to-amber-300 text-royal-950 flex items-center justify-center font-black text-sm shadow">
+                            <i class="fa-solid fa-code"></i>
+                        </span>
+                        <span class="font-black tracking-widest text-base text-gold-shimmer">CODEX</span>
+                    </div>
+                    <span class="hidden sm:inline text-slate-600">|</span>
+                    <div class="flex items-center gap-2 text-xs sm:text-sm font-extrabold text-slate-200">
+                        <span>صنع بواسطة أبطال مصريين وبكل فخر</span>
+                        <span class="text-lg" role="img" aria-label="علم مصر">🇪🇬</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== VIDEO PLAYER MODAL (DARK ROYAL) ==================== -->
+    <div id="videoModal" class="hidden fixed inset-0 z-50 bg-royal-950/90 backdrop-blur-md flex items-center justify-center p-4">
+        <div class="bg-royal-900 rounded-3xl max-w-3xl w-full overflow-hidden shadow-2xl border border-gold-500/40">
+            <div class="bg-royal-950 text-white px-6 py-4 flex items-center justify-between border-b border-gold-500/25">
+                <div class="flex items-center gap-2.5 truncate">
+                    <span id="vModalBadge" class="bg-gold-500 text-royal-950 text-xs font-black px-2.5 py-1 rounded-lg">جغرافيا</span>
+                    <h3 id="vModalTitle" class="font-extrabold text-base sm:text-lg truncate">عنوان الفيديو</h3>
+                </div>
+                <button onclick="closeVideoModal()" class="w-9 h-9 rounded-xl bg-royal-800 hover:bg-rose-600 text-slate-200 hover:text-white flex items-center justify-center transition-colors">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div id="vModalPlayerBox" class="aspect-video bg-royal-950 flex items-center justify-center">
+                <!-- Iframe or Placeholder injected via JS -->
+            </div>
+            <div class="p-5 bg-royal-900 border-t border-gold-500/20 flex items-center justify-between text-xs sm:text-sm">
+                <span id="vModalGrade" class="font-extrabold text-gold-400">الصف الأول الإعدادي</span>
+                <span class="text-slate-400 font-bold">شرح أ/ رحمة البنا</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== NOTE / PDF PREVIEW MODAL (DARK ROYAL) ==================== -->
+    <div id="noteModal" class="hidden fixed inset-0 z-50 bg-royal-950/90 backdrop-blur-md flex items-center justify-center p-4">
+        <div class="bg-royal-900 rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl border border-gold-500/40">
+            <div class="bg-royal-950 text-white px-6 py-4 flex items-center justify-between border-b border-gold-500/25">
+                <h3 class="font-extrabold text-base flex items-center gap-2">
+                    <i class="fa-solid fa-file-pdf text-gold-400"></i>
+                    <span>معاينة وتحميل المذكرة</span>
+                </h3>
+                <button onclick="closeNoteModal()" class="w-8 h-8 rounded-lg bg-royal-800 hover:bg-rose-600 text-slate-200 hover:text-white flex items-center justify-center">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="p-6 text-center space-y-4">
+                <div class="w-16 h-20 mx-auto rounded-2xl bg-royal-950 border-2 border-gold-500/40 text-gold-400 flex flex-col items-center justify-center shadow-lg">
+                    <i class="fa-solid fa-file-pdf text-3xl"></i>
+                    <span class="text-[10px] font-black mt-1">PDF</span>
+                </div>
+                <h4 id="nModalTitle" class="text-xl font-black text-white">عنوان المذكرة</h4>
+                <p id="nModalDesc" class="text-sm text-slate-300 leading-relaxed"></p>
+                <div class="flex items-center justify-center gap-3 text-xs font-bold">
+                    <span id="nModalGrade" class="bg-royal-950 border border-gold-500/30 px-3 py-1.5 rounded-lg text-gold-400">الصف الدراسي</span>
+                    <span id="nModalCat" class="bg-gold-500/20 px-3 py-1.5 rounded-lg text-amber-300">التصنيف</span>
+                </div>
+                <div class="pt-2">
+                    <a id="nModalDownloadLink" href="#" target="_blank" onclick="handleDownloadToast(event)" class="w-full bg-gradient-to-r from-gold-500 to-gold-400 hover:from-gold-400 hover:to-gold-500 text-royal-950 font-black py-3.5 rounded-xl shadow-lg flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-download"></i>
+                        <span>تحميل / فتح ملف PDF الآن</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== ADMIN CONTROL PANEL MODAL (DARK ROYAL) ==================== -->
+    <div id="adminModal" class="hidden fixed inset-0 z-50 bg-royal-950/92 backdrop-blur-md flex items-center justify-center p-3 sm:p-5 overflow-y-auto">
+        <div class="bg-royal-900 text-white rounded-3xl max-w-4xl w-full overflow-hidden shadow-2xl border border-gold-500/40 my-auto max-h-[92vh] flex flex-col">
+            
+            <!-- Admin Header -->
+            <div class="bg-royal-950 text-white px-6 py-4 flex items-center justify-between shrink-0 border-b border-gold-500/30">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-xl bg-gold-500 text-royal-950 flex items-center justify-center font-black">
+                        <i class="fa-solid fa-user-shield"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-black text-base">لوحة تحكم المشرف</h3>
+                        <span class="text-[11px] text-gold-400 block">منصة م/ رحمة البنا للدراسات الاجتماعية</span>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button id="adminLogoutBtn" onclick="logoutAdmin()" class="hidden px-3 py-1.5 rounded-xl bg-rose-500/20 hover:bg-rose-600 text-rose-300 hover:text-white border border-rose-500/30 text-xs font-bold transition-colors">
+                        تسجيل خروج
+                    </button>
+                    <button onclick="closeAdminModal()" class="w-9 h-9 rounded-xl bg-royal-800 hover:bg-royal-700 text-slate-200 flex items-center justify-center">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Step 1: Password Gate -->
+            <div id="adminLoginGate" class="p-8 sm:p-12 text-center space-y-5 bg-royal-900">
+                <div class="w-16 h-16 mx-auto rounded-2xl bg-royal-950 border border-gold-500/40 text-gold-400 flex items-center justify-center text-3xl shadow-lg">
+                    <i class="fa-solid fa-key"></i>
+                </div>
+                <div>
+                    <h4 class="text-xl font-black text-white">منطقة محمية - دخول الإدارة</h4>
+                    <p class="text-xs sm:text-sm text-slate-400 mt-1">أدخل كلمة المرور الخاصة بالأستاذة م/ رحمة البنا لإدارة المحتوى والحجوزات</p>
+                </div>
+                <form onsubmit="verifyAdminPassword(event)" class="max-w-xs mx-auto space-y-3">
+                    <input type="password" id="adminPasswordInput" required placeholder="أدخل كلمة المرور..." class="dark-input w-full text-center px-4 py-3.5 rounded-xl font-black">
+                    <button type="submit" class="w-full bg-gradient-to-r from-gold-500 to-gold-400 hover:from-gold-400 hover:to-gold-500 text-royal-950 font-black py-3.5 rounded-xl shadow-lg transition-all">
+                        دخول لوحة التحكم
+                    </button>
+                </form>
+            </div>
+
+            <!-- Step 2: Full Admin Dashboard -->
+            <div id="adminWorkspace" class="hidden flex-1 overflow-y-auto p-5 sm:p-6 space-y-6 bg-royal-900">
+                
+                <!-- Navigation Tabs -->
+                <div class="flex flex-wrap gap-2 bg-royal-950 p-2 rounded-2xl border border-gold-500/20">
+                    <button onclick="switchAdminSection('bio')" id="tabBtn-bio" class="adm-nav-btn px-4 py-2.5 rounded-xl text-xs font-black bg-gold-500 text-royal-950 transition-all">
+                        <i class="fa-solid fa-id-card ml-1"></i> السيرة الذاتية والصورة
+                    </button>
+                    <button onclick="switchAdminSection('videos')" id="tabBtn-videos" class="adm-nav-btn px-4 py-2.5 rounded-xl text-xs font-bold text-slate-300 hover:bg-royal-800 transition-all">
+                        <i class="fa-solid fa-video ml-1"></i> إدارة الفيديوهات
+                    </button>
+                    <button onclick="switchAdminSection('notes')" id="tabBtn-notes" class="adm-nav-btn px-4 py-2.5 rounded-xl text-xs font-bold text-slate-300 hover:bg-royal-800 transition-all">
+                        <i class="fa-solid fa-file-pdf ml-1"></i> المذكرات والأطلس
+                    </button>
+                    <button onclick="switchAdminSection('bookings')" id="tabBtn-bookings" class="adm-nav-btn px-4 py-2.5 rounded-xl text-xs font-bold text-slate-300 hover:bg-royal-800 transition-all">
+                        <i class="fa-solid fa-calendar-check ml-1"></i> الحجوزات (<span id="admBookingsCount">0</span>)
+                    </button>
+                    <button onclick="switchAdminSection('inquiries')" id="tabBtn-inquiries" class="adm-nav-btn px-4 py-2.5 rounded-xl text-xs font-bold text-slate-300 hover:bg-royal-800 transition-all">
+                        <i class="fa-solid fa-inbox ml-1"></i> الاستفسارات (<span id="admInquiriesCount">0</span>)
+                    </button>
+                </div>
+
+                <!-- SECTION A: Bio & Auto-Compressed Image Upload -->
+                <div id="admSec-bio" class="adm-section space-y-5">
+                    <div class="bg-royal-950/90 border border-gold-500/30 rounded-2xl p-4 flex flex-col sm:flex-row items-center gap-4">
+                        <img id="admPreviewPortrait" src="" class="w-20 h-20 rounded-2xl object-cover border-2 border-gold-500 bg-royal-950 shrink-0">
+                        <div class="flex-1 text-center sm:text-right space-y-1.5">
+                            <div class="text-sm font-black text-gold-400">تحديث الصورة الشخصية (ضغط تلقائي ذكي)</div>
+                            <p class="text-xs text-slate-300">يدعم جميع الصيغ (JPG, PNG, WEBP, SVG, GIF) ويضغطها تلقائياً للحفاظ على سرعة المنصة.</p>
+                            <label class="inline-flex items-center gap-2 bg-gold-500 hover:bg-gold-400 text-royal-950 text-xs font-extrabold px-4 py-2 rounded-xl cursor-pointer transition-all">
+                                <i class="fa-solid fa-cloud-arrow-up"></i>
+                                <span>اختر صورة جديدة</span>
+                                <input type="file" accept="image/*" onchange="handlePortraitUpload(event)" class="hidden">
+                            </label>
+                            <span id="compressionStats" class="block text-[11px] font-bold text-emerald-400"></span>
+                        </div>
+                    </div>
+
+                    <form onsubmit="saveBioSettings(event)" class="space-y-4">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-extrabold text-gold-400 mb-1">اسم الأستاذة</label>
+                                <input type="text" id="editBioName" class="dark-input w-full p-2.5 rounded-xl text-xs font-bold">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-extrabold text-gold-400 mb-1">الشعار العلوي (Badge)</label>
+                                <input type="text" id="editBioBadge" class="dark-input w-full p-2.5 rounded-xl text-xs font-bold">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-extrabold text-gold-400 mb-1">المؤهلات العلمية</label>
+                            <input type="text" id="editBioQual" class="dark-input w-full p-2.5 rounded-xl text-xs font-bold">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-extrabold text-gold-400 mb-1">النبذة التعريفية (السيرة الذاتية)</label>
+                            <textarea id="editBioDesc" rows="3" class="dark-input w-full p-2.5 rounded-xl text-xs font-semibold"></textarea>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-extrabold text-gold-400 mb-1">كلمة الأستاذة أسفل الصورة</label>
+                            <input type="text" id="editBioQuote" class="dark-input w-full p-2.5 rounded-xl text-xs font-bold">
+                        </div>
+                        <div class="grid grid-cols-3 gap-3">
+                            <div>
+                                <label class="block text-xs font-extrabold text-gold-400 mb-1">سنوات الخبرة</label>
+                                <input type="text" id="editBioExp" class="dark-input w-full p-2.5 rounded-xl text-xs font-bold">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-extrabold text-gold-400 mb-1">عدد الطلاب</label>
+                                <input type="text" id="editBioStudents" class="dark-input w-full p-2.5 rounded-xl text-xs font-bold">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-extrabold text-gold-400 mb-1">نسبة التفوق</label>
+                                <input type="text" id="editBioSuccess" class="dark-input w-full p-2.5 rounded-xl text-xs font-bold">
+                            </div>
+                        </div>
+                        <button type="submit" class="w-full bg-gradient-to-r from-gold-500 to-gold-400 hover:from-gold-400 hover:to-gold-500 text-royal-950 font-black py-3 rounded-xl text-sm shadow-lg">
+                            حفظ تحديثات السيرة الذاتية
+                        </button>
+                    </form>
+                </div>
+
+                <!-- SECTION B: Manage Videos -->
+                <div id="admSec-videos" class="adm-section hidden space-y-6">
+                    <form onsubmit="addNewVideo(event)" class="bg-royal-950/90 p-4 rounded-2xl border border-gold-500/25 space-y-3">
+                        <h4 class="font-black text-sm text-gold-400">+ إضافة فيديو شرح جديد</h4>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                            <input type="text" id="vidTitle" required placeholder="عنوان الدرس" class="dark-input p-2.5 rounded-xl text-xs font-bold">
+                            <select id="vidGrade" class="dark-input p-2.5 rounded-xl text-xs font-bold">
+                                <option value="prep1">الصف الأول الإعدادي</option>
+                                <option value="prep2">الصف الثاني الإعدادي</option>
+                                <option value="prep3">الصف الثالث الإعدادي</option>
+                            </select>
+                            <select id="vidBranch" class="dark-input p-2.5 rounded-xl text-xs font-bold">
+                                <option value="geography">جغرافيا</option>
+                                <option value="history">تاريخ</option>
+                                <option value="revision">مراجعات</option>
+                            </select>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                            <input type="url" id="vidUrl" placeholder="رابط يوتيوب (اختياري)" class="dark-input sm:col-span-2 p-2.5 rounded-xl text-xs" dir="ltr">
+                            <input type="text" id="vidDuration" value="35 دقيقة" placeholder="المدة" class="dark-input p-2.5 rounded-xl text-xs font-bold">
+                        </div>
+                        <button type="submit" class="bg-gold-500 hover:bg-gold-400 text-royal-950 font-black text-xs px-6 py-2.5 rounded-xl">نشر الفيديو</button>
+                    </form>
+
+                    <div>
+                        <h4 class="font-black text-sm text-white mb-3">الفيديوهات المنشورة حالياً:</h4>
+                        <div id="adminVideosList" class="space-y-2 max-h-60 overflow-y-auto"></div>
+                    </div>
+                </div>
+
+                <!-- SECTION C: Manage Notes & PDF -->
+                <div id="admSec-notes" class="adm-section hidden space-y-6">
+                    <form onsubmit="addNewNote(event)" class="bg-royal-950/90 p-4 rounded-2xl border border-gold-500/25 space-y-3">
+                        <h4 class="font-black text-sm text-gold-400">+ إضافة مذكرة أو أطلس PDF</h4>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                            <input type="text" id="noteTitle" required placeholder="اسم المذكرة" class="dark-input p-2.5 rounded-xl text-xs font-bold">
+                            <select id="noteGrade" class="dark-input p-2.5 rounded-xl text-xs font-bold">
+                                <option value="prep1">الصف الأول الإعدادي</option>
+                                <option value="prep2">الصف الثاني الإعدادي</option>
+                                <option value="prep3">الصف الثالث الإعدادي</option>
+                            </select>
+                            <select id="noteCat" class="dark-input p-2.5 rounded-xl text-xs font-bold">
+                                <option value="geography">مذكرات الجغرافيا</option>
+                                <option value="history">مذكرات التاريخ</option>
+                                <option value="atlas">أطلس الخرائط</option>
+                                <option value="revision">المراجعات النهائية</option>
+                            </select>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <input type="text" id="noteDesc" required placeholder="وصف مختصر للمذكرة..." class="dark-input p-2.5 rounded-xl text-xs">
+                            <input type="url" id="noteUrl" placeholder="رابط ملف PDF (Google Drive أو مباشر)" class="dark-input p-2.5 rounded-xl text-xs" dir="ltr">
+                        </div>
+                        <button type="submit" class="bg-gold-500 hover:bg-gold-400 text-royal-950 font-black text-xs px-6 py-2.5 rounded-xl">إضافة المذكرة</button>
+                    </form>
+
+                    <div>
+                        <h4 class="font-black text-sm text-white mb-3">المذكرات المتاحة بالمكتبة:</h4>
+                        <div id="adminNotesList" class="space-y-2 max-h-60 overflow-y-auto"></div>
+                    </div>
+                </div>
+
+                <!-- SECTION D: Booking Control & List -->
+                <div id="admSec-bookings" class="adm-section hidden space-y-5">
+                    <!-- Toggle Switch Card -->
+                    <div class="bg-royal-950 border border-gold-500/30 text-white p-4 rounded-2xl flex items-center justify-between">
+                        <div>
+                            <div class="font-black text-sm text-gold-400">حالة نظام حجز الدروس والمجموعات</div>
+                            <div id="bookingStatusLabel" class="text-xs text-slate-300 mt-0.5">الحجز مفتوح حالياً ويستقبل طلبات الطلاب</div>
+                        </div>
+                        <button onclick="toggleBookingStatus()" id="bookingToggleBtn" class="px-5 py-2.5 rounded-xl font-black text-xs bg-emerald-500 text-royal-950 transition-all">
+                            مفعّل (اضغط للإغلاق)
+                        </button>
+                    </div>
+
+                    <!-- Bookings List -->
+                    <div>
+                        <h4 class="font-black text-sm text-white mb-3">قائمة الطلاب الحاجزين:</h4>
+                        <div id="adminBookingsList" class="space-y-2.5"></div>
+                    </div>
+                </div>
+
+                <!-- SECTION E: Student Inquiries Inbox -->
+                <div id="admSec-inquiries" class="adm-section hidden space-y-4">
+                    <h4 class="font-black text-sm text-white">صندوق وارد أسئلة واستفسارات الطلاب:</h4>
+                    <div id="adminInquiriesList" class="space-y-3"></div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== JAVASCRIPT APPLICATION LOGIC ==================== -->
+    <script>
+        // --- 1. DEFAULT DATA & STATE INITIALIZATION ---
+        const gradeLabels = {
+            prep1: 'الصف الأول الإعدادي',
+            prep2: 'الصف الثاني الإعدادي',
+            prep3: 'الصف الثالث الإعدادي'
+        };
+
+        const noteCatLabels = {
+            geography: 'مذكرات الجغرافيا',
+            history: 'مذكرات التاريخ',
+            atlas: 'أطلس الخرائط',
+            revision: 'المراجعات النهائية'
+        };
+
+        const defaultBio = {
+            name: 'م/ رحمة البنا',
+            badge: 'المنصة الرسمية لتدريس التاريخ والجغرافيا',
+            qual: 'ليسانس الآداب والتربية - قسم التاريخ والجغرافيا',
+            desc: 'مع الأستاذة م/ رحمة البنا، نُحوّل مادة الدراسات الاجتماعية من مجرد نصوص للحفظ إلى متعة بصرية وقصص تاريخية مشوقة وخرائط تفاعلية تضمن لك الدرجة النهائية بكل ثقة.',
+            quote: '"التاريخ ذاكرة الأمم، والجغرافيا مفتاح فهم العالم.. هدفنا أن نُحبب أبناءنا في المادة ليبدعوا ويتفوقوا."',
+            exp: '+10 سنوات',
+            students: '+3,500',
+            success: '100%',
+            portrait: 'https://placehold.co/400x400/060B19/D4AF37?text=%D9%85%2F+%D8%B1%D8%AD%D9%85%D8%A9+%D8%A7%D9%84%D8%A8%D9%86%D8%A7'
+        };
+
+        const defaultVideos = [
+            { id: 1, grade: 'prep1', branch: 'geography', title: 'ظواهر كونية ومجموعتنا الشمسية', duration: '38 دقيقة', url: '' },
+            { id: 2, grade: 'prep1', branch: 'history', title: 'وحدة شعب وبناء الحضارة المصرية القديمة', duration: '42 دقيقة', url: '' },
+            { id: 3, grade: 'prep2', branch: 'geography', title: 'وطننا العربي: الموقع والمساحة والأهمية الاستراتيجية', duration: '40 دقيقة', url: '' },
+            { id: 4, grade: 'prep2', branch: 'history', title: 'أحوال شبه الجزيرة العربية قبل ظهور الإسلام', duration: '35 دقيقة', url: '' },
+            { id: 5, grade: 'prep3', branch: 'geography', title: 'قارات العالم: الموقع والمساحة والتضاريس', duration: '48 دقيقة', url: '' },
+            { id: 6, grade: 'prep3', branch: 'history', title: 'مصر بين المماليك والعثمانيين والحملة الفرنسية', duration: '50 دقيقة', url: '' }
+        ];
+
+        const defaultNotes = [
+            { id: 101, grade: 'prep1', cat: 'atlas', title: 'أطلس الخرائط الذهنية - أولى إعدادي', desc: 'جميع خرائط المنهج ملونة وصماء للتدريب العملي على الكواكب والقارات.', url: '#' },
+            { id: 102, grade: 'prep1', cat: 'history', title: 'مذكرة التاريخ الفرعوني - شرح وتدريبات', desc: 'تلخيص شامل لعصور الدولة القديمة والوسطى والحديثة بأسلوب الخرائط الذهنية.', url: '#' },
+            { id: 103, grade: 'prep2', cat: 'geography', title: 'مذكرة جغرافيا الوطن العربي', desc: 'شرح تفصيلي للمضايق والممرات المائية والتضاريس والأقاليم المناخية.', url: '#' },
+            { id: 104, grade: 'prep3', cat: 'revision', title: 'مراجعة ليلة الامتحان الشاملة - ثالثة إعدادي', desc: 'أهم أسئلة بما تفسر وما النتائج ودلل تاريخياً المتوقعة في امتحان الشهادة الإعدادية.', url: '#' }
+        ];
+
+        // Load from localStorage
+        let bioData = JSON.parse(localStorage.getItem('elbanna_rahma_bio')) || defaultBio;
+        let videosData = JSON.parse(localStorage.getItem('elbanna_rahma_videos')) || defaultVideos;
+        let notesData = JSON.parse(localStorage.getItem('elbanna_rahma_notes')) || defaultNotes;
+        let bookingsData = JSON.parse(localStorage.getItem('elbanna_rahma_bookings')) || [];
+        let inquiriesData = JSON.parse(localStorage.getItem('elbanna_rahma_inquiries')) || [];
+        let isBookingOpen = JSON.parse(localStorage.getItem('elbanna_rahma_booking_open'));
+        if (isBookingOpen === null) isBookingOpen = true;
+
+        let activeVideoGrade = 'all';
+        let activeVideoBranch = 'all';
+        let activeNoteGrade = 'all';
+        let activeNoteCat = 'all';
+        let isAdminLoggedIn = false;
+
+        // --- 2. TOAST HELPER ---
+        function showToast(msg, type = 'success') {
+            const container = document.getElementById('toastContainer');
+            const el = document.createElement('div');
+            const colors = type === 'success' 
+                ? 'bg-royal-900 border-gold-500 text-white' 
+                : 'bg-rose-900 border-rose-400 text-white';
+            const icon = type === 'success' ? 'fa-circle-check text-gold-400' : 'fa-triangle-exclamation text-rose-300';
+            el.className = `pointer-events-auto flex items-center gap-3 px-4 py-3.5 rounded-2xl border shadow-2xl ${colors} transition-all duration-300 translate-y-2 opacity-0`;
+            el.innerHTML = `<i class="fa-solid ${icon} text-lg"></i><span class="text-xs sm:text-sm font-bold">${msg}</span>`;
+            container.appendChild(el);
+            requestAnimationFrame(() => el.classList.remove('translate-y-2', 'opacity-0'));
+            setTimeout(() => {
+                el.classList.add('opacity-0', 'translate-y-2');
+                setTimeout(() => el.remove(), 300);
+            }, 3500);
+        }
+
+        // --- 3. RENDER UI SECTIONS ---
+        function renderBio() {
+            document.getElementById('bioTeacherName').textContent = bioData.name;
+            document.getElementById('bioBadgeText').textContent = bioData.badge;
+            document.getElementById('bioQualText').textContent = bioData.qual;
+            document.getElementById('bioDescription').textContent = bioData.desc;
+            document.getElementById('bioQuote').textContent = bioData.quote;
+            document.getElementById('bioStatExp').textContent = bioData.exp;
+            document.getElementById('bioStatStudents').textContent = bioData.students;
+            document.getElementById('bioStatSuccess').textContent = bioData.success;
+            document.getElementById('teacherPortraitImg').src = bioData.portrait;
+        }
+
+        function filterVideos(grade, branch) {
+            if (grade !== null) {
+                activeVideoGrade = grade;
+                document.querySelectorAll('.v-grade-btn').forEach(b => {
+                    b.className = 'v-grade-btn px-3.5 py-2 rounded-xl text-xs font-bold text-slate-300 hover:bg-royal-800 transition-all';
+                });
+                document.getElementById(`vGrade-${grade}`).className = 'v-grade-btn px-3.5 py-2 rounded-xl text-xs font-extrabold bg-gold-500 text-royal-950 transition-all';
+            }
+            if (branch !== null) {
+                activeVideoBranch = branch;
+                document.querySelectorAll('.v-branch-btn').forEach(b => {
+                    b.className = 'v-branch-btn px-3.5 py-2 rounded-xl text-xs font-bold text-slate-300 hover:bg-royal-800 transition-all';
+                });
+                document.getElementById(`vBranch-${branch}`).className = 'v-branch-btn px-3.5 py-2 rounded-xl text-xs font-extrabold bg-gold-500 text-royal-950 transition-all';
+            }
+            renderVideos();
+        }
+
+        function renderVideos() {
+            const grid = document.getElementById('videosGrid');
+            const list = videosData.filter(v => 
+                (activeVideoGrade === 'all' || v.grade === activeVideoGrade) &&
+                (activeVideoBranch === 'all' || v.branch === activeVideoBranch)
+            );
+
+            if (!list.length) {
+                grid.innerHTML = `<div class="col-span-full text-center py-12 glass-dark rounded-3xl text-slate-300 font-bold">لا توجد فيديوهات مطابقة لهذا التصنيف حالياً.</div>`;
+                return;
+            }
+
+            grid.innerHTML = list.map(v => {
+                const isGeo = v.branch === 'geography';
+                const isRev = v.branch === 'revision';
+                const branchBadge = isGeo 
+                    ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30' 
+                    : (isRev ? 'bg-purple-500/20 text-purple-300 border border-purple-500/30' : 'bg-gold-500/20 text-gold-400 border border-gold-500/30');
+                const branchLabel = isGeo ? 'جغرافيا' : (isRev ? 'مراجعات' : 'تاريخ');
+                const bgIcon = isGeo ? 'fa-earth-africa' : (isRev ? 'fa-award' : 'fa-landmark');
+
+                return `
+                <div class="glass-dark rounded-3xl shadow-lg hover:shadow-2xl hover:border-gold-400 hover:-translate-y-1 transition-all duration-300 overflow-hidden flex flex-col justify-between group">
+                    <div>
+                        <div onclick="openVideoModal(${v.id})" class="cursor-pointer h-44 bg-gradient-to-br from-royal-950 via-royal-900 to-royal-800 p-5 relative flex flex-col justify-between overflow-hidden border-b border-gold-500/20">
+                            <i class="fa-solid ${bgIcon} text-8xl text-gold-500/15 absolute -left-4 -bottom-4 group-hover:scale-110 transition-transform"></i>
+                            <div class="flex items-center justify-between relative z-10">
+                                <span class="${branchBadge} text-xs font-black px-3 py-1 rounded-xl">${branchLabel}</span>
+                                <span class="bg-royal-950/90 border border-gold-500/25 text-gold-400 text-xs font-bold px-2.5 py-1 rounded-lg">${gradeLabels[v.grade]}</span>
+                            </div>
+                            <div class="w-12 h-12 mx-auto rounded-full bg-gold-500 text-royal-950 flex items-center justify-center text-lg shadow-lg group-hover:scale-110 transition-transform relative z-10">
+                                <i class="fa-solid fa-play"></i>
+                            </div>
+                            <div class="text-slate-300 text-xs font-bold relative z-10 flex items-center gap-1.5">
+                                <i class="fa-regular fa-clock text-gold-400"></i>
+                                <span>${v.duration}</span>
+                            </div>
+                        </div>
+                        <div class="p-5">
+                            <h3 class="text-base sm:text-lg font-black text-white group-hover:text-gold-400 transition-colors leading-snug">${v.title}</h3>
+                        </div>
+                    </div>
+                    <div class="px-5 pb-5">
+                        <button onclick="openVideoModal(${v.id})" class="w-full py-3 rounded-2xl bg-royal-950/90 border border-gold-500/30 group-hover:bg-gold-500 text-gold-400 group-hover:text-royal-950 font-extrabold text-xs sm:text-sm transition-all flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-circle-play"></i>
+                            <span>مشاهدة الدرس الآن</span>
+                        </button>
+                    </div>
+                </div>`;
+            }).join('');
+        }
+
+        function filterNotes(grade, cat) {
+            if (grade !== null) {
+                activeNoteGrade = grade;
+                document.querySelectorAll('.n-grade-btn').forEach(b => {
+                    b.className = 'n-grade-btn px-3 py-2 rounded-xl text-xs font-bold text-slate-300 hover:bg-royal-800 transition-all';
+                });
+                document.getElementById(`nGrade-${grade}`).className = 'n-grade-btn px-3 py-2 rounded-xl text-xs font-extrabold bg-gold-500 text-royal-950 transition-all';
+            }
+            if (cat !== null) {
+                activeNoteCat = cat;
+                document.querySelectorAll('.n-cat-btn').forEach(b => {
+                    b.className = 'n-cat-btn px-3.5 py-2 rounded-xl text-xs font-bold text-slate-300 hover:bg-royal-800 transition-all';
+                });
+                document.getElementById(`nCat-${cat}`).className = 'n-cat-btn px-3.5 py-2 rounded-xl text-xs font-extrabold bg-gold-500 text-royal-950 transition-all';
+            }
+            renderNotes();
+        }
+
+        function renderNotes() {
+            const grid = document.getElementById('notesGrid');
+            const list = notesData.filter(n => 
+                (activeNoteGrade === 'all' || n.grade === activeNoteGrade) &&
+                (activeNoteCat === 'all' || n.cat === activeNoteCat)
+            );
+
+            if (!list.length) {
+                grid.innerHTML = `<div class="col-span-full text-center py-12 glass-dark rounded-3xl text-slate-300 font-bold">لا توجد مذكرات في هذا القسم حالياً.</div>`;
+                return;
+            }
+
+            grid.innerHTML = list.map(n => `
+                <div class="glass-dark rounded-3xl p-6 flex flex-col justify-between hover:border-gold-400 transition-all group">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-4">
+                            <span class="bg-gold-500/20 text-gold-400 text-xs font-extrabold px-3 py-1 rounded-full">${noteCatLabels[n.cat] || 'مذكرة'}</span>
+                            <span class="text-xs text-slate-300 font-bold">${gradeLabels[n.grade]}</span>
+                        </div>
+                        <h3 class="text-lg font-black text-white group-hover:text-gold-400 transition-colors">${n.title}</h3>
+                        <p class="text-slate-300 text-xs sm:text-sm mt-2 leading-relaxed">${n.desc}</p>
+                    </div>
+                    <div class="pt-5 mt-5 border-t border-white/10">
+                        <button onclick="openNoteModal(${n.id})" class="w-full py-3 rounded-xl bg-gradient-to-r from-gold-500 to-gold-400 hover:from-gold-400 hover:to-gold-500 text-royal-950 font-black text-xs sm:text-sm transition-all flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-file-pdf"></i>
+                            <span>معاينة وتحميل PDF</span>
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renderBookingState() {
+            const form = document.getElementById('bookingForm');
+            const closedAlert = document.getElementById('bookingClosedAlert');
+            if (isBookingOpen) {
+                form.classList.remove('hidden');
+                closedAlert.classList.add('hidden');
+            } else {
+                form.classList.add('hidden');
+                closedAlert.classList.remove('hidden');
+            }
+        }
+
+        // --- 4. STUDENT FORMS (BOOKING & INQUIRIES) ---
+        function submitBooking(e) {
+            e.preventDefault();
+            const newBooking = {
+                id: Date.now(),
+                name: document.getElementById('bookStudentName').value.trim(),
+                grade: document.getElementById('bookStudentGrade').value,
+                phone: document.getElementById('bookStudentPhone').value.trim(),
+                pref: document.getElementById('bookSchedulePref').value,
+                date: new Date().toLocaleDateString('ar-EG')
+            };
+            bookingsData.unshift(newBooking);
+            localStorage.setItem('elbanna_rahma_bookings', JSON.stringify(bookingsData));
+            e.target.reset();
+            showToast('تم إرسال طلب الحجز بنجاح! ستتواصل معك السكرتارية قريباً 🎉');
+        }
+
+        function submitInquiry(e) {
+            e.preventDefault();
+            const newInq = {
+                id: Date.now(),
+                name: document.getElementById('inqStudentName').value.trim(),
+                grade: document.getElementById('inqStudentGrade').value,
+                message: document.getElementById('inqMessageText').value.trim(),
+                date: new Date().toLocaleDateString('ar-EG')
+            };
+            inquiriesData.unshift(newInq);
+            localStorage.setItem('elbanna_rahma_inquiries', JSON.stringify(inquiriesData));
+            e.target.reset();
+            showToast('تم إرسال سؤالك إلى الأستاذة م/ رحمة البنا بنجاح ✉️');
+        }
+
+        // --- 5. MODALS (VIDEO & NOTE PREVIEW) ---
+        function openVideoModal(id) {
+            const v = videosData.find(item => item.id === id);
+            if (!v) return;
+            document.getElementById('vModalBadge').textContent = v.branch === 'geography' ? 'جغرافيا' : (v.branch === 'revision' ? 'مراجعات' : 'تاريخ');
+            document.getElementById('vModalTitle').textContent = v.title;
+            document.getElementById('vModalGrade').textContent = gradeLabels[v.grade];
+
+            const playerBox = document.getElementById('vModalPlayerBox');
+            const ytMatch = v.url && v.url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
+            if (ytMatch) {
+                playerBox.innerHTML = `<iframe class="w-full h-full" src="https://www.youtube.com/embed/${ytMatch[1]}" frameborder="0" allowfullscreen></iframe>`;
+            } else {
+                playerBox.innerHTML = `
+                    <div class="text-center p-6 space-y-3">
+                        <div class="w-16 h-16 mx-auto rounded-full bg-gold-500 text-royal-950 flex items-center justify-center text-2xl animate-pulse">
+                            <i class="fa-solid fa-play"></i>
+                        </div>
+                        <h4 class="text-white font-black text-lg">${v.title}</h4>
+                        <p class="text-slate-300 text-xs max-w-md mx-auto">جاري تشغيل الدرس التفاعلي للأستاذة م/ رحمة البنا (${v.duration})</p>
+                    </div>`;
+            }
+            document.getElementById('videoModal').classList.remove('hidden');
+        }
+
+        function closeVideoModal() {
+            document.getElementById('vModalPlayerBox').innerHTML = '';
+            document.getElementById('videoModal').classList.add('hidden');
+        }
+
+        function openNoteModal(id) {
+            const n = notesData.find(item => item.id === id);
+            if (!n) return;
+            document.getElementById('nModalTitle').textContent = n.title;
+            document.getElementById('nModalDesc').textContent = n.desc;
+            document.getElementById('nModalGrade').textContent = gradeLabels[n.grade];
+            document.getElementById('nModalCat').textContent = noteCatLabels[n.cat] || 'مذكرة';
+            const link = document.getElementById('nModalDownloadLink');
+            link.href = (n.url && n.url !== '#') ? n.url : '#';
+            link.dataset.hasUrl = (n.url && n.url !== '#') ? '1' : '0';
+            document.getElementById('noteModal').classList.remove('hidden');
+        }
+
+        function closeNoteModal() {
+            document.getElementById('noteModal').classList.add('hidden');
+        }
+
+        function handleDownloadToast(e) {
+            if (e.currentTarget.dataset.hasUrl === '0') {
+                e.preventDefault();
+                showToast('جاري تجهيز نسخة PDF للتحميل المباشر...');
+            }
+        }
+
+        // --- 6. ADMIN PANEL & HTML5 CANVAS IMAGE COMPRESSION ---
+        function openAdminModal() {
+            document.getElementById('adminModal').classList.remove('hidden');
+            if (isAdminLoggedIn) {
+                showAdminWorkspace();
+            }
+        }
+
+        function closeAdminModal() {
+            document.getElementById('adminModal').classList.add('hidden');
+        }
+
+        function verifyAdminPassword(e) {
+            e.preventDefault();
+            const val = document.getElementById('adminPasswordInput').value.trim().replace(/\s+/g, ' ');
+            const normalized = val.replace(/ة/g, 'ه');
+            if (normalized === 'البنا رحمه البنا') {
+                isAdminLoggedIn = true;
+                document.getElementById('adminPasswordInput').value = '';
+                showAdminWorkspace();
+                showToast('أهلاً بكِ أستاذة م/ رحمة البنا في لوحة التحكم');
+            } else {
+                showToast('كلمة المرور غير صحيحة! يرجى المحاولة مرة أخرى', 'error');
+            }
+        }
+
+        function logoutAdmin() {
+            isAdminLoggedIn = false;
+            document.getElementById('adminWorkspace').classList.add('hidden');
+            document.getElementById('adminLogoutBtn').classList.add('hidden');
+            document.getElementById('adminLoginGate').classList.remove('hidden');
+            showToast('تم تسجيل الخروج من لوحة المشرف');
+        }
+
+        function showAdminWorkspace() {
+            document.getElementById('adminLoginGate').classList.add('hidden');
+            document.getElementById('adminWorkspace').classList.remove('hidden');
+            document.getElementById('adminLogoutBtn').classList.remove('hidden');
+
+            // Populate Bio Inputs
+            document.getElementById('admPreviewPortrait').src = bioData.portrait;
+            document.getElementById('editBioName').value = bioData.name;
+            document.getElementById('editBioBadge').value = bioData.badge;
+            document.getElementById('editBioQual').value = bioData.qual;
+            document.getElementById('editBioDesc').value = bioData.desc;
+            document.getElementById('editBioQuote').value = bioData.quote;
+            document.getElementById('editBioExp').value = bioData.exp;
+            document.getElementById('editBioStudents').value = bioData.students;
+            document.getElementById('editBioSuccess').value = bioData.success;
+
+            refreshAdminLists();
+        }
+
+        function switchAdminSection(sec) {
+            document.querySelectorAll('.adm-section').forEach(s => s.classList.add('hidden'));
+            document.querySelectorAll('.adm-nav-btn').forEach(b => {
+                b.className = 'adm-nav-btn px-4 py-2.5 rounded-xl text-xs font-bold text-slate-300 hover:bg-royal-800 transition-all';
+            });
+            document.getElementById(`admSec-${sec}`).classList.remove('hidden');
+            document.getElementById(`tabBtn-${sec}`).className = 'adm-nav-btn px-4 py-2.5 rounded-xl text-xs font-black bg-gold-500 text-royal-950 transition-all';
+        }
+
+        // Automatic HTML5 Canvas Image Compression (Supports JPG, PNG, WEBP, SVG, GIF)
+        function handlePortraitUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            const originalKB = (file.size / 1024).toFixed(1);
+            const reader = new FileReader();
+
+            reader.onload = function(e) {
+                // If SVG or GIF, store directly or draw on canvas
+                if (file.type === 'image/svg+xml' || file.type === 'image/gif') {
+                    bioData.portrait = e.target.result;
+                    localStorage.setItem('elbanna_rahma_bio', JSON.stringify(bioData));
+                    document.getElementById('admPreviewPortrait').src = bioData.portrait;
+                    renderBio();
+                    document.getElementById('compressionStats').textContent = `تم رفع الصورة بنجاح (${originalKB} KB)`;
+                    showToast('تم تحديث الصورة الشخصية بنجاح!');
+                    return;
+                }
+
+                const img = new Image();
+                img.onload = function() {
+                    const canvas = document.createElement('canvas');
+                    const maxDim = 500;
+                    let width = img.width;
+                    let height = img.height;
+
+                    if (width > height) {
+                        if (width > maxDim) {
+                            height = Math.round((height * maxDim) / width);
+                            width = maxDim;
+                        }
+                    } else {
+                        if (height > maxDim) {
+                            width = Math.round((width * maxDim) / height);
+                            height = maxDim;
+                        }
+                    }
+
+                    canvas.width = width;
+                    canvas.height = height;
+                    const ctx = canvas.getContext('2d');
+                    ctx.drawImage(img, 0, 0, width, height);
+
+                    // Compress to WebP/JPEG at 0.78 quality
+                    const compressedDataUrl = canvas.toDataURL('image/jpeg', 0.78);
+                    const compressedKB = ((compressedDataUrl.length * 3) / 4 / 1024).toFixed(1);
+
+                    bioData.portrait = compressedDataUrl;
+                    localStorage.setItem('elbanna_rahma_bio', JSON.stringify(bioData));
+                    document.getElementById('admPreviewPortrait').src = compressedDataUrl;
+                    renderBio();
+
+                    document.getElementById('compressionStats').textContent = `✓ تم الضغط تلقائياً من ${originalKB} KB إلى ${compressedKB} KB`;
+                    showToast('تم ضغط الصورة وتحديثها في الموقع بنجاح!');
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function saveBioSettings(e) {
+            e.preventDefault();
+            bioData.name = document.getElementById('editBioName').value;
+            bioData.badge = document.getElementById('editBioBadge').value;
+            bioData.qual = document.getElementById('editBioQual').value;
+            bioData.desc = document.getElementById('editBioDesc').value;
+            bioData.quote = document.getElementById('editBioQuote').value;
+            bioData.exp = document.getElementById('editBioExp').value;
+            bioData.students = document.getElementById('editBioStudents').value;
+            bioData.success = document.getElementById('editBioSuccess').value;
+
+            localStorage.setItem('elbanna_rahma_bio', JSON.stringify(bioData));
+            renderBio();
+            showToast('تم حفظ بيانات السيرة الذاتية بنجاح!');
+        }
+
+        // Videos Admin CRUD
+        function addNewVideo(e) {
+            e.preventDefault();
+            videosData.unshift({
+                id: Date.now(),
+                title: document.getElementById('vidTitle').value.trim(),
+                grade: document.getElementById('vidGrade').value,
+                branch: document.getElementById('vidBranch').value,
+                url: document.getElementById('vidUrl').value.trim(),
+                duration: document.getElementById('vidDuration').value.trim() || '35 دقيقة'
+            });
+            localStorage.setItem('elbanna_rahma_videos', JSON.stringify(videosData));
+            e.target.reset();
+            renderVideos();
+            refreshAdminLists();
+            showToast('تمت إضافة الفيديو إلى المكتبة!');
+        }
+
+        function deleteVideo(id) {
+            videosData = videosData.filter(v => v.id !== id);
+            localStorage.setItem('elbanna_rahma_videos', JSON.stringify(videosData));
+            renderVideos();
+            refreshAdminLists();
+            showToast('تم حذف الفيديو');
+        }
+
+        // Notes Admin CRUD
+        function addNewNote(e) {
+            e.preventDefault();
+            notesData.unshift({
+                id: Date.now(),
+                title: document.getElementById('noteTitle').value.trim(),
+                grade: document.getElementById('noteGrade').value,
+                cat: document.getElementById('noteCat').value,
+                desc: document.getElementById('noteDesc').value.trim(),
+                url: document.getElementById('noteUrl').value.trim() || '#'
+            });
+            localStorage.setItem('elbanna_rahma_notes', JSON.stringify(notesData));
+            e.target.reset();
+            renderNotes();
+            refreshAdminLists();
+            showToast('تمت إضافة المذكرة إلى المكتبة!');
+        }
+
+        function deleteNote(id) {
+            notesData = notesData.filter(n => n.id !== id);
+            localStorage.setItem('elbanna_rahma_notes', JSON.stringify(notesData));
+            renderNotes();
+            refreshAdminLists();
+            showToast('تم حذف المذكرة');
+        }
+
+        // Booking Toggle & Management
+        function toggleBookingStatus() {
+            isBookingOpen = !isBookingOpen;
+            localStorage.setItem('elbanna_rahma_booking_open', JSON.stringify(isBookingOpen));
+            renderBookingState();
+            refreshAdminLists();
+            showToast(isBookingOpen ? 'تم فتح باب الحجز للطلاب' : 'تم إغلاق الحجز لاكتمال العدد');
+        }
+
+        function deleteBooking(id) {
+            bookingsData = bookingsData.filter(b => b.id !== id);
+            localStorage.setItem('elbanna_rahma_bookings', JSON.stringify(bookingsData));
+            refreshAdminLists();
+            showToast('تم حذف سجل الحجز');
+        }
+
+        function deleteInquiry(id) {
+            inquiriesData = inquiriesData.filter(i => i.id !== id);
+            localStorage.setItem('elbanna_rahma_inquiries', JSON.stringify(inquiriesData));
+            refreshAdminLists();
+            showToast('تم حذف الرسالة');
+        }
+
+        function refreshAdminLists() {
+            document.getElementById('admBookingsCount').textContent = bookingsData.length;
+            document.getElementById('admInquiriesCount').textContent = inquiriesData.length;
+
+            // Update Booking Toggle UI
+            const toggleBtn = document.getElementById('bookingToggleBtn');
+            const statusLabel = document.getElementById('bookingStatusLabel');
+            if (isBookingOpen) {
+                toggleBtn.className = 'px-5 py-2.5 rounded-xl font-black text-xs bg-emerald-500 text-royal-950 transition-all';
+                toggleBtn.textContent = 'مفعّل (اضغط للإغلاق)';
+                statusLabel.textContent = 'الحجز مفتوح حالياً ويستقبل طلبات الطلاب';
+            } else {
+                toggleBtn.className = 'px-5 py-2.5 rounded-xl font-black text-xs bg-rose-500 text-white transition-all';
+                toggleBtn.textContent = 'مغلق (اضغط للفتح)';
+                statusLabel.textContent = 'الحجز مغلق حالياً وتظهر رسالة اكتمال العدد';
+            }
+
+            // Render Videos List in Admin
+            document.getElementById('adminVideosList').innerHTML = videosData.map(v => `
+                <div class="flex items-center justify-between bg-royal-950/90 p-3 rounded-xl border border-gold-500/20 text-xs">
+                    <div>
+                        <span class="font-black text-white">${v.title}</span>
+                        <span class="text-gold-400 mr-2">(${gradeLabels[v.grade]} - ${v.branch === 'geography' ? 'جغرافيا' : (v.branch === 'revision' ? 'مراجعات' : 'تاريخ')})</span>
+                    </div>
+                    <button onclick="deleteVideo(${v.id})" class="text-rose-400 hover:bg-rose-500/20 px-2.5 py-1.5 rounded-lg font-bold">حذف</button>
+                </div>
+            `).join('');
+
+            // Render Notes List in Admin
+            document.getElementById('adminNotesList').innerHTML = notesData.map(n => `
+                <div class="flex items-center justify-between bg-royal-950/90 p-3 rounded-xl border border-gold-500/20 text-xs">
+                    <div>
+                        <span class="font-black text-white">${n.title}</span>
+                        <span class="text-gold-400 mr-2">(${gradeLabels[n.grade]})</span>
+                    </div>
+                    <button onclick="deleteNote(${n.id})" class="text-rose-400 hover:bg-rose-500/20 px-2.5 py-1.5 rounded-lg font-bold">حذف</button>
+                </div>
+            `).join('');
+
+            // Render Bookings List
+            const bList = document.getElementById('adminBookingsList');
+            bList.innerHTML = bookingsData.length ? bookingsData.map(b => `
+                <div class="bg-royal-950/90 p-4 rounded-2xl border border-gold-500/25 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
+                    <div>
+                        <div class="font-black text-white text-sm">${b.name}</div>
+                        <div class="text-slate-300 font-bold mt-0.5">${b.grade} | ${b.pref} | الهاتف: <span class="text-gold-400" dir="ltr">${b.phone}</span></div>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <a href="https://wa.me/2${b.phone.replace(/^0/, '')}" target="_blank" class="bg-emerald-600 hover:bg-emerald-500 text-white px-3 py-2 rounded-xl font-bold flex items-center gap-1">
+                            <i class="fa-brands fa-whatsapp"></i> واتساب
+                        </a>
+                        <button onclick="deleteBooking(${b.id})" class="bg-rose-500/20 hover:bg-rose-600 text-rose-300 hover:text-white px-3 py-2 rounded-xl font-bold">حذف</button>
+                    </div>
+                </div>
+            `).join('') : `<div class="text-center py-6 text-slate-400 text-xs font-bold">لا توجد طلبات حجز حتى الآن.</div>`;
+
+            // Render Inquiries List
+            const iList = document.getElementById('adminInquiriesList');
+            iList.innerHTML = inquiriesData.length ? inquiriesData.map(i => `
+                <div class="bg-royal-950/90 p-4 rounded-2xl border border-gold-500/25 space-y-2 text-xs">
+                    <div class="flex items-center justify-between">
+                        <span class="font-black text-white text-sm">${i.name} <span class="text-xs font-bold text-gold-400">(${i.grade})</span></span>
+                        <button onclick="deleteInquiry(${i.id})" class="text-rose-400 font-bold hover:underline">حذف</button>
+                    </div>
+                    <p class="text-slate-200 bg-royal-900 p-3 rounded-xl border border-gold-500/20 leading-relaxed">${i.message}</p>
+                </div>
+            `).join('') : `<div class="text-center py-6 text-slate-400 text-xs font-bold">لا توجد استفسارات واردة حالياً.</div>`;
+        }
+
+        function toggleMobileNav() {
+            document.getElementById('mobileNav').classList.toggle('hidden');
+        }
+
+        // --- 7. BOOTSTRAP ---
+        window.addEventListener('DOMContentLoaded', () => {
+            renderBio();
+            renderVideos();
+            renderNotes();
+            renderBookingState();
+        });
+    </script>
+</body>
+</html>
